@@ -34,7 +34,7 @@
     {% endblock %}
 
     <!-- favicon -->
-    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.png' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
 
     <title>{{ title|default:"Enzo Baraldi" }}</title>
 </head>
@@ -46,7 +46,7 @@
 
     {% load cache %}
     {% if not debug %}
-    {% cache 3600 navbar request.LANGUAGE_CODE request.path %}
+    {% cache 3600 navbar request.LANGUAGE_CODE request.path user.pk user.username user.is_staff %}
     {% include "components/_navbar.html" %}
     {% endcache %}
     {% else %}

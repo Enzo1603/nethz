@@ -1,0 +1,58 @@
+# Swiss spelling (ss instead of eszett) for Django's own German translations.
+# Kept apart from locale/ because makemessages would drop these entries there.
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Belarusian"
+msgstr "Weissrussisch"
+
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "Dieser Wert muss grösser oder gleich %(limit_value)s sein."
+
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr "Wert „%(value)s“ muss eine Fliesskommazahl sein."
+
+msgid "Big (8 byte) integer"
+msgstr "Grosse Ganzzahl (8 Byte)"
+
+msgid "Positive big integer"
+msgstr "Positive grosse Ganzzahl"
+
+msgid "Date out of range"
+msgstr "Datum ausserhalb des zulässigen Bereichs"
+
+#, python-format
+msgid ""
+"Please enter a correct %(username)s and password. Note that both fields may "
+"be case-sensitive."
+msgstr ""
+"Bitte %(username)s und Passwort eingeben. Beide Felder berücksichtigen die "
+"Gross-/Kleinschreibung."
+
+msgid "block size"
+msgstr "Blockgrösse"
+
+msgid ""
+"Enter a valid username. This value may contain only unaccented lowercase a-z "
+"and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
+msgstr ""
+"Bitte einen gültigen Benutzernamen eingeben, bestehend aus kleinen und "
+"grossen Buchstaben (A-Z, a-z, ohne Sonderzeichen), Ziffern und @/./+/-/_."
+
+#, python-format
+msgid ""
+"Please enter the correct %(username)s and password for a staff account. Note "
+"that both fields may be case-sensitive."
+msgstr ""
+"Bitte %(username)s und Passwort für einen Staff-Account eingeben. Beide "
+"Felder berücksichtigen die Gross-/Kleinschreibung."
+
+msgid "Close"
+msgstr "Schliessen"

@@ -1,5 +1,8 @@
+import re
+
+from django.conf import settings
 from django.templatetags.static import static
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .models import ExerciseSession
@@ -244,3 +247,52 @@ class RootAndCanonicalSeoTest(TestCase):
         response = self.client.get("/sitemap.xml")
         content = response.content.decode()
         self.assertIn("<loc>https://testserver/</loc>", content)
+
+    def test_sitemap_only_lists_canonical_pages(self):
+        """Every sitemap URL must return 200 and be its own canonical."""
+        content = self.client.get("/sitemap.xml").content.decode()
+        locs = re.findall(r"<loc>https://testserver([^<]+)</loc>", content)
+        self.assertTrue(locs)
+        for path in locs:
+            with self.subTest(path=path):
+                self.assertContains(
+                    self.client.get(path),
+                    f'<link rel="canonical" href="http://testserver{path}">',
+                )
+        self.assertNotIn("<lastmod>", content)
+        self.assertNotIn("/capitals/", content)
+
+    def test_pages_have_h1_and_unique_titles(self):
+        titles = set()
+        paths = [
+            "/",
+            "/en/",
+            "/de/technische-mechanik/HS24/",
+            "/en/technische-mechanik/HS24/",
+            "/de/worldle/",
+            "/en/worldle/",
+            "/en/worldle/capitals/africa/",
+            "/en/worldle/languages/africa/",
+        ]
+        for path in paths:
+            with self.subTest(path=path):
+                html = self.client.get(path).content.decode()
+                html = re.sub(r"<!--.*?-->", "", html, flags=re.DOTALL)
+                self.assertEqual(html.count("<h1"), 1)
+                titles.add(re.search(r"<title>(.*?)</title>", html).group(1))
+        self.assertEqual(len(titles), len(paths))
+
+    def test_language_switcher_has_crawlable_links(self):
+        self.assertContains(self.client.get("/"), 'href="http://testserver/en/"')
+        self.assertContains(
+            self.client.get("/en/worldle/"), 'href="http://testserver/de/worldle/"'
+        )
+
+
+class SwissSpellingTest(SimpleTestCase):
+    def test_no_eszett_in_templates_and_translations(self):
+        for folder in ("templates", "locale", "locale_ch"):
+            for path in (settings.BASE_DIR / folder).rglob("*"):
+                if path.suffix in {".html", ".txt", ".po"}:
+                    with self.subTest(path=path):
+                        self.assertNotIn("\u00df", path.read_text(encoding="utf-8"))

@@ -25,8 +25,6 @@ from main.views import root_home
 from .sitemaps import (
     StaticViewSitemap,
     TechnischeMechanikSitemap,
-    WorldleLanguageRegionSitemap,
-    WorldleRegionSitemap,
 )
 from .views import robots_txt
 
@@ -34,8 +32,6 @@ from .views import robots_txt
 sitemaps = {
     "static": StaticViewSitemap,
     "technische_mechanik": TechnischeMechanikSitemap,
-    "worldle_regions": WorldleRegionSitemap,
-    "worldle_language_regions": WorldleLanguageRegionSitemap,
 }
 
 urlpatterns = [

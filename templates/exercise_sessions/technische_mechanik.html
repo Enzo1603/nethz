@@ -5,8 +5,8 @@
 {% block content %}
 
 <!-- Title with Semester Dropdown -->
-<div class="d-flex align-items-center justify-content-between flex-wrap">
-    <h3>{% trans "Engineering Mechanics" %} {{ current_semester }}</h3>
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+    <h1 class="mb-0">{% trans "Engineering Mechanics" %} {{ current_semester }}</h1>
 
     <div class="dropdown">
         <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="semesterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -24,22 +24,22 @@
     </div>
 </div>
 
-<br />
+<p class="text-body-secondary mb-4">{% trans "Materials for my exercise sessions at ETH Zurich." %}</p>
 
 {% include "macros/polybox.html" %}
 
 <div class="mt-4">
-    <h5 class="mb-3">{% trans "Useful Links" %}</h5>
+    <h2 class="h5 mb-3">{% trans "Useful Links" %}</h2>
 
     <div class="row g-3">
         <div class="col-md-6 col-lg-4">
-            {% link_banner link="https://polybox.ethz.ch/index.php/s/jBS5i5tCgrS8ScZ" title=_("Lina de Windt's PVK") subtitle=_("Polybox download") icon="bi-file-earmark-pdf" gradient="success" %}
+            {% link_banner link="https://polybox.ethz.ch/index.php/s/jBS5i5tCgrS8ScZ" title=_("Lina de Windt's PVK") subtitle="Polybox" icon="bi-file-earmark-pdf" color="success" %}
         </div>
         <div class="col-md-6 col-lg-4">
-            {% link_banner link="https://polybox.ethz.ch/index.php/s/FQWekmyGL5QdJtA" title=_("Theory Recap by Felix Stalder") subtitle=_("Notes") icon="bi-book" gradient="info" %}
+            {% link_banner link="https://polybox.ethz.ch/index.php/s/FQWekmyGL5QdJtA" title=_("Theory Recap by Felix Stalder") subtitle=_("Notes") icon="bi-book" color="info" %}
         </div>
         <div class="col-md-6 col-lg-4">
-            {% link_banner link="https://www.youtube.com/playlist?list=PL0WLWTsoAENhKG7he0XBQmgDnFfcJnfoi" title=_("YT - EE4ETH - Engineering Mechanics Playlist") subtitle=_("YouTube") icon="bi-youtube" gradient="danger" %}
+            {% link_banner link="https://www.youtube.com/playlist?list=PL0WLWTsoAENhKG7he0XBQmgDnFfcJnfoi" title=_("YT - EE4ETH - Engineering Mechanics Playlist") subtitle=_("YouTube") icon="bi-youtube" color="danger" %}
         </div>
     </div>
 </div>
@@ -52,7 +52,7 @@
         <thead>
             <tr>
                 <th scope="col" style="width: 10%;">{% trans "Week" %}</th>
-                <th scope="col" style="width: 25%;">{% trans "Exercise Materials" %}</th>
+                <th scope="col" style="width: 25%;">{% trans "Materials" %}</th>
                 <!-- <th scope="col">{% trans "Exercises" %}</th>
                 <th scope="col">{% trans "Solutions" %}</th> -->
                 <th scope="col" style="width: 65%;">{% trans "Remarks" %}</th>
@@ -64,16 +64,17 @@
                 <th scope="row">{{ entry.week_number }}</th>
 
                 <td>
-                    <a class="btn btn-outline-primary {% if not entry.has_exercise_materials %}disabled{% endif %}" href="{{ entry.exercise_materials_link }}" target="_blank">
-                        <i class="bi bi-download me-md-2"></i>{% trans "Exercise Material" %}&nbsp; {% if entry.materials_number != 0 %}
-                        {{ entry.materials_number }} {% else %} n/a {% endif %}
+                    {% if entry.has_exercise_materials %}
+                    <a class="btn btn-sm btn-outline-primary text-nowrap" aria-label="{% trans "Exercise Material" %} {{ entry.materials_number }}" href="{{ entry.exercise_materials_link }}" target="_blank" rel="noopener">
+                        <i class="bi bi-download me-2"></i><span class="d-none d-md-inline">{% trans "Exercise Material" %}</span>{% if entry.materials_number %} {{ entry.materials_number }}{% endif %}
                     </a>
+                    {% else %}
+                    <span class="text-body-secondary">–</span>
+                    {% endif %}
                 </td>
 
                 <td>
-                    <p class="fst-italic text-body-secondary">
-                        {{ entry.remarks | safe }}
-                    </p>
+                    <div class="text-body-secondary">{{ entry.remarks | safe }}</div>
                 </td>
             </tr>
             {% endfor %}

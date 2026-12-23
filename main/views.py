@@ -15,6 +15,7 @@ from .models import ExerciseSession
 def home(request):
     tm_card = {
         "title": _("Engineering Mechanics"),
+        "description": _("Exercise materials by week"),
         "button_text": _("To the documents"),
         "image_path": static("images/technische_mechanik_6px.webp"),
         "link": reverse("main:technische_mechanik"),

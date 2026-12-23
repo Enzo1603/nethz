@@ -42,7 +42,23 @@ class CustomUserAdmin(UserAdmin):
         ("Important dates", {"fields": ("last_login", "date_joined")}),
     )
 
-    add_fieldsets = UserAdmin.add_fieldsets
+    # Not UserAdmin.add_fieldsets: it contains "usable_password", which
+    # CustomUserCreationForm doesn't have, and lacks the required email.
+    add_fieldsets = (
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": (
+                    "username",
+                    "email",
+                    "is_email_verified",
+                    "password1",
+                    "password2",
+                ),
+            },
+        ),
+    )
 
 
 admin.site.register(CustomUser, CustomUserAdmin)
