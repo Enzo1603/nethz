@@ -1,6 +1,7 @@
 from django.contrib.auth import authenticate, get_user_model
+from django.core.cache import cache
 from django.db import IntegrityError
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 
@@ -209,3 +210,40 @@ class CustomUserTests(TestCase):
         # Refresh from database and check
         self.user.refresh_from_db()
         self.assertTrue(self.user.is_email_verified)
+
+
+class AdminAndNavbarTest(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.admin = get_user_model().objects.create_superuser(
+            username="boss",
+            email="boss@example.com",
+            password="Str0ng-pass!",
+            is_email_verified=True,
+        )
+
+    def test_admin_can_add_user(self):
+        self.client.force_login(self.admin)
+        url = reverse("admin:accounts_customuser_add")
+        self.assertEqual(self.client.get(url).status_code, 200)
+        response = self.client.post(
+            url,
+            {
+                "username": "newbie",
+                "email": "newbie@example.com",
+                "is_email_verified": "on",
+                "password1": "Str0ng-pass!",
+                "password2": "Str0ng-pass!",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        user = get_user_model().objects.get(username="newbie")
+        self.assertTrue(user.is_email_verified)
+        self.assertTrue(user.check_password("Str0ng-pass!"))
+
+    def test_cached_navbar_is_not_shared_between_users(self):
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get("/en/worldle/"), "boss")
+        response = Client().get("/en/worldle/")
+        self.assertNotContains(response, "boss")
+        self.assertContains(response, reverse("accounts:login"))

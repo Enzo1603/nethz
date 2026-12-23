@@ -209,7 +209,8 @@ LANGUAGES = [
     ("en", "English (US)"),
     ("de", "German (CH)"),
 ]
-LOCALE_PATHS = [BASE_DIR / "locale"]
+# locale_ch: Swiss spelling for Django's own German strings
+LOCALE_PATHS = [BASE_DIR / "locale", BASE_DIR / "locale_ch"]
 
 
 USE_TZ = True
@@ -228,10 +229,17 @@ if ENVIRONMENT == "production" or ENVIRONMENT == "testing":
     STATIC_ROOT = (
         BASE_DIR / "assets"
     )  # python manage.py collectstatic saves files there
-    STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    # Hashed file names (base.<hash>.css), so browsers never keep outdated CSS/JS
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        },
+    }
 
     # WhiteNoise optimization - Better caching and compression
-    WHITENOISE_MAX_AGE = 31536000  # 1 year for immutable files
+    # Only for files requested without a hash. Hashed files are always cached "forever".
+    WHITENOISE_MAX_AGE = 3600
     WHITENOISE_USE_FINDERS = False  # Disable in production (files already collected)
     WHITENOISE_AUTOREFRESH = False  # Disable auto-refresh in production
 
@@ -404,7 +412,6 @@ JAZZMIN_SETTINGS = {
     # - horizontal_tabs (default)
     # - vertical_tabs
     # - collapsible
-    # - carousel
     "changeform_format": "horizontal_tabs",
     # override change forms on a per modeladmin basis
     "changeform_format_overrides": {
@@ -416,34 +423,9 @@ JAZZMIN_SETTINGS = {
 }
 
 JAZZMIN_UI_TWEAKS = {
-    "navbar_small_text": False,
-    "footer_small_text": False,
-    "body_small_text": False,
-    "brand_small_text": False,
-    "brand_colour": "navbar-primary",
-    "accent": "accent-primary",
-    "navbar": "navbar-dark",
-    "no_navbar_border": False,
-    "navbar_fixed": False,
-    "layout_boxed": False,
-    "footer_fixed": False,
-    "sidebar_fixed": False,
-    "sidebar": "sidebar-dark-primary",
-    "sidebar_nav_small_text": False,
-    "sidebar_disable_expand": False,
-    "sidebar_nav_child_indent": False,
-    "sidebar_nav_compact_style": False,
-    "sidebar_nav_legacy_style": False,
-    "sidebar_nav_flat_style": False,
+    "navbar_theme": "dark",
+    "sidebar": "bg-body-secondary",
+    "sidebar_theme": "dark",
     "theme": "default",
-    "dark_mode_theme": None,
-    "button_classes": {
-        "primary": "btn-primary",
-        "secondary": "btn-secondary",
-        "info": "btn-info",
-        "warning": "btn-warning",
-        "danger": "btn-danger",
-        "success": "btn-success",
-    },
-    "actions_sticky_top": False,
+    "default_theme_mode": "light",
 }

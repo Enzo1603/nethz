@@ -3,11 +3,10 @@ from __future__ import annotations
 from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
-from django.utils import timezone, translation
+from django.utils import translation
 
 from lib.seo_utils import localized_path
 from main.models import ExerciseSession
-from worldle.country_data import VALID_REGIONS
 
 
 class I18nSitemap(Sitemap):
@@ -50,7 +49,16 @@ class I18nSitemap(Sitemap):
 
 
 class StaticViewSitemap(I18nSitemap):
-    """Sitemap for static pages in both languages."""
+    """
+    Sitemap for static pages in both languages.
+
+    Deliberately not listed:
+    - "main:technische_mechanik": canonicalizes to the latest semester page.
+    - Worldle region pages: near-identical quiz pages with a random country.
+
+    There is no lastmod because we don't track changes. A made-up "now" teaches
+    Google to ignore it.
+    """
 
     priority = 0.8
     changefreq = "weekly"
@@ -58,7 +66,6 @@ class StaticViewSitemap(I18nSitemap):
     def items(self) -> list[str]:
         return [
             "main:home",
-            "main:technische_mechanik",
             "worldle:home",
             "worldle:leaderboards",
         ]
@@ -67,10 +74,6 @@ class StaticViewSitemap(I18nSitemap):
         # Use the same canonical paths as the page <link rel="canonical"> tags:
         # the German (default language) home lives at "/" (see lib.seo_utils).
         return localized_path(item, lang_code=translation.get_language())
-
-    def lastmod(self, obj) -> timezone.datetime:
-        # If you have per-page update times, return them here instead.
-        return timezone.now()
 
 
 class TechnischeMechanikSitemap(I18nSitemap):
@@ -90,40 +93,3 @@ class TechnischeMechanikSitemap(I18nSitemap):
 
     def location(self, item: str) -> str:
         return reverse("main:technische_mechanik_semester", args=[item])
-
-    def lastmod(self, obj) -> timezone.datetime:
-        return timezone.now()
-
-
-class WorldleRegionSitemap(I18nSitemap):
-    """Sitemap for Worldle capitals region pages in both languages."""
-
-    priority = 0.6
-    changefreq = "monthly"
-
-    def items(self) -> list[str]:
-        regions = [r for r in VALID_REGIONS if r not in ["worldwide", "antarctic"]]
-        return sorted(regions)
-
-    def location(self, item: str) -> str:
-        return reverse("worldle:capitals", args=[item])
-
-    def lastmod(self, obj) -> timezone.datetime:
-        return timezone.now()
-
-
-class WorldleLanguageRegionSitemap(I18nSitemap):
-    """Sitemap for Worldle languages region pages in both languages."""
-
-    priority = 0.6
-    changefreq = "monthly"
-
-    def items(self) -> list[str]:
-        regions = [r for r in VALID_REGIONS if r not in ["worldwide", "antarctic"]]
-        return sorted(regions)
-
-    def location(self, item: str) -> str:
-        return reverse("worldle:languages", args=[item])
-
-    def lastmod(self, obj) -> timezone.datetime:
-        return timezone.now()

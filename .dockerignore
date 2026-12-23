@@ -27,6 +27,7 @@ db/
 assets/
 # Compiled locale files (will be compiled during build)
 locale/*/LC_MESSAGES/*.mo
+locale_ch/*/LC_MESSAGES/*.mo
 
 # Documentation and README files
 README.md

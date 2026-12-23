@@ -30,7 +30,7 @@
             </ul>
 
             <!-- Rechtsbündige Buttons -->
-            <ul class="navbar-nav ms-auto  align-items-center">
+            <ul class="navbar-nav navbar-actions flex-row flex-wrap align-items-center justify-content-end ms-auto">
                 {% if not user.is_authenticated %}
 
                 <li class="nav-item">
@@ -45,7 +45,7 @@
                 {% else %}
 
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle nav-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         {{ user.username }}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
@@ -63,21 +63,21 @@
                 {% endif %}
 
 
-                <li class="nav-item dropdown ms-3">
-                    <a class="nav-link dropdown-toggle language-switcher" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans 'Change language' %}">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle nav-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans 'Change language' %}">
                         <i class="bi bi-globe me-1"></i>
-                        <span class="language-code">{{ LANGUAGE_CODE|upper }}</span>
+                        <span>{{ LANGUAGE_CODE|upper }}</span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
-                            <a class="dropdown-item d-flex align-items-center {% if LANGUAGE_CODE == 'de' %}active{% endif %}" href="#" onclick="switchLanguage('de'); return false;">
+                            <a class="dropdown-item d-flex align-items-center {% if LANGUAGE_CODE == 'de' %}active{% endif %}" href="{{ hreflang_urls.de|default:'#' }}" hreflang="de" lang="de" onclick="switchLanguage('de'); return false;">
                                 <span class="flag-icon me-2">🇩🇪</span>
                                 <span class="flex-grow-1">Deutsch</span>
                                 {% if LANGUAGE_CODE == 'de' %}<i class="bi bi-check2 text-primary"></i>{% endif %}
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item d-flex align-items-center {% if LANGUAGE_CODE == 'en' %}active{% endif %}" href="#" onclick="switchLanguage('en'); return false;">
+                            <a class="dropdown-item d-flex align-items-center {% if LANGUAGE_CODE == 'en' %}active{% endif %}" href="{{ hreflang_urls.en|default:'#' }}" hreflang="en" lang="en" onclick="switchLanguage('en'); return false;">
                                 <span class="flag-icon me-2">🇬🇧</span>
                                 <span class="flex-grow-1">English</span>
                                 {% if LANGUAGE_CODE == 'en' %}<i class="bi bi-check2 text-primary"></i>{% endif %}

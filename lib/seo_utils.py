@@ -29,7 +29,9 @@ class SEOData:
 def get_home_seo():
     """SEO data for the home page"""
     return SEOData(
-        title="Enzo Baraldi",
+        title=_(
+            "Engineering Mechanics at ETH Zurich & Geography Quizzes | Enzo Baraldi"
+        ),
         description=_(
             "Engineering mechanics study materials and geography games for ETH Zurich students"
         ),
@@ -42,7 +44,9 @@ def get_home_seo():
 def get_technische_mechanik_seo(semester=None):
     """SEO data for Technische Mechanik pages"""
     if semester:
-        title = _("Engineering Mechanics {}").format(semester.upper())
+        title = _("Engineering Mechanics {} – Exercise Materials | ETH Zurich").format(
+            semester.upper()
+        )
         description = _(
             "Engineering mechanics study materials and solutions for ETH Zurich students"
         )
@@ -60,7 +64,7 @@ def get_technische_mechanik_seo(semester=None):
 def get_worldle_home_seo():
     """SEO data for Worldle home page"""
     return SEOData(
-        title="Worldle",
+        title=_("Worldle – Geography Quiz: Capitals, Languages, Currencies"),
         description=_(
             "Geography games - guess capitals, languages, currencies and countries"
         ),
@@ -71,8 +75,7 @@ def get_worldle_home_seo():
 def get_worldle_capitals_seo(region=None):
     """SEO data for Worldle capitals pages"""
     if region:
-        region_display = region.replace("-", " ").title()
-        title = f"Worldle {region_display}"
+        title = _("Capitals Quiz: {} | Worldle").format(_(region.title()))
         description = _("Geography quiz game - guess the capitals")
         keywords = _("capitals, geography, worldle, quiz, game")
     else:
@@ -86,8 +89,7 @@ def get_worldle_capitals_seo(region=None):
 def get_worldle_languages_seo(region=None):
     """SEO data for Worldle languages pages"""
     if region:
-        region_display = region.replace("-", " ").title()
-        title = f"Worldle {region_display}"
+        title = _("Languages Quiz: {} | Worldle").format(_(region.title()))
         description = _("Geography quiz game - guess the languages")
         keywords = _("languages, geography, worldle, quiz, game")
     else:

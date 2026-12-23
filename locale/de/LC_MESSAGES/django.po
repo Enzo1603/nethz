@@ -565,7 +565,7 @@ msgstr "Theorieblätter von Felix Stalder"
 
 #: templates/exercise_sessions/technische_mechanik.html:39
 msgid "Notes"
-msgstr "Notzen"
+msgstr "Notizen"
 
 #: templates/exercise_sessions/technische_mechanik.html:42
 msgid "YT - EE4ETH - Engineering Mechanics Playlist"
@@ -672,7 +672,7 @@ msgstr "AMIV neue Studienunterlagen"
 
 #: templates/main/home.html:30
 msgid "Latest materials"
-msgstr "Neusten Materialien"
+msgstr "Neuste Materialien"
 
 #: templates/main/home.html:33
 msgid "AMIV old Study Documents"
@@ -835,3 +835,45 @@ msgstr "Errate die Landessprachen"
 #: worldle/cards.py:45
 msgid "Guess the currency"
 msgstr "Errate die Währung"
+
+msgid "Engineering Mechanics at ETH Zurich & Geography Quizzes | Enzo Baraldi"
+msgstr "Technische Mechanik an der ETH Zürich & Geografie-Quiz | Enzo Baraldi"
+
+#, python-brace-format
+msgid "Engineering Mechanics {} – Exercise Materials | ETH Zurich"
+msgstr "Technische Mechanik {} – Übungsunterlagen | ETH Zürich"
+
+msgid "Worldle – Geography Quiz: Capitals, Languages, Currencies"
+msgstr "Worldle – Geografie-Quiz: Hauptstädte, Sprachen, Währungen"
+
+#, python-brace-format
+msgid "Capitals Quiz: {} | Worldle"
+msgstr "Hauptstädte-Quiz: {} | Worldle"
+
+#, python-brace-format
+msgid "Languages Quiz: {} | Worldle"
+msgstr "Sprachen-Quiz: {} | Worldle"
+
+msgid "Exercise materials by week"
+msgstr "Übungsunterlagen nach Woche"
+
+msgid "Engineering Mechanics & Geography"
+msgstr "Technische Mechanik & Geografie"
+
+msgid "Materials for my exercise sessions at ETH Zurich, and a few country quizzes."
+msgstr "Unterlagen zu meinen Übungsstunden an der ETH Zürich und ein paar Länderquizzes."
+
+msgid "Materials for my exercise sessions at ETH Zurich."
+msgstr "Unterlagen zu meinen Übungsstunden an der ETH Zürich."
+
+msgid "Quizzes on capitals, languages, currencies and country areas."
+msgstr "Quizzes zu Hauptstädten, Sprachen, Währungen und Landesflächen."
+
+msgid "Polybox with old exams"
+msgstr "Polybox mit alten Prüfungen"
+
+msgid "Especially useful for EM in the 4th semester"
+msgstr "Besonders nützlich für EM im 4. Semester"
+
+msgid "Materials"
+msgstr "Unterlagen"

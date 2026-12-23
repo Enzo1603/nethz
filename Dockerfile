@@ -35,6 +35,7 @@ ENV PYTHONPATH="/app"
 # Copy application code
 COPY templates/ /app/templates/
 COPY locale/ /app/locale/
+COPY locale_ch/ /app/locale_ch/
 COPY static/ /app/static/
 COPY accounts/ /app/accounts/
 COPY main/ /app/main/

@@ -17,12 +17,13 @@
 {% template_message "info" message_txt True %}
 {% endif %}
 
-<h1 class="mb-4" style="font-weight: var(--fw-medium);">{% trans "Game Modes" %}</h1>
-
+<h1 class="mb-2">Worldle</h1>
+<p class="text-body-secondary mb-4">{% trans "Quizzes on capitals, languages, currencies and country areas." %}</p>
 
 <div class="row">
-    <h3 class="mb-2">{% trans "Practice (no account required)" %}</h3>
-    <hr class="mt-0">
+    <div class="col-12">
+        <h2 class="h4 section-title">{% trans "Practice (no account required)" %}</h2>
+    </div>
 
     {% card capitals_card %}
 
@@ -31,11 +32,12 @@
 
 
 <div class="row">
-    <h3 class="mb-2">{% trans "Competitive (account required)" %}</h3>
-    <hr class="mt-0">
-    <a href="{% url 'worldle:leaderboards' %}" class="text-decoration-none d-block mb-3 leaderboard-banner">
+    <div class="col-12">
+        <h2 class="h4 section-title">{% trans "Competitive (account required)" %}</h2>
+    </div>
+    <a href="{% url 'worldle:leaderboards' %}" class="text-decoration-none d-block mb-4 leaderboard-banner">
         <div class="card border-0 rounded-3 overflow-hidden position-relative text-white">
-            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(120deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 60%), url('{% static 'images/worldle_3px.webp' %}'); background-size: cover; background-position: center;"></div>
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(120deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 60%), url('{% static 'images/World-Map.webp' %}'); background-size: cover; background-position: center;"></div>
             <div class="card-body d-flex align-items-center justify-content-between position-relative py-3">
                 <div class="d-flex align-items-center">
                     <div class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 38px; height: 38px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
